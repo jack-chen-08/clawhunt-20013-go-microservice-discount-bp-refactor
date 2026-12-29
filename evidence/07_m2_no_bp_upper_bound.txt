@@ -1,0 +1,40 @@
+PASS c01_create_basic | st=201 id=QT-0004
+PASS c02_create_default_discount_pct | st=201 pct=0
+PASS c03_create_status_draft | st=201 status=draft
+PASS c04_missing_required | st=400 code=missing_field
+PASS c05_bad_type_int | st=400 code=bad_type
+PASS c06_unknown_field_rejected | st=400 code=bad_json
+PASS c07_zero_qty_rejected | st=400 code=invalid_field
+PASS c08_get_created | st=200 id=QT-0004
+PASS c09_get_seed_record | st=200 customer=陈女士
+PASS c10_get_missing_404 | st=404 code=not_found
+PASS c11_list_total | st=200 total=6
+PASS c12_list_page_size | st=200 n=2 ps=2
+PASS c13_list_page2_disjoint | ids2=['QT-0003', 'QT-0004']
+PASS c14_list_status_filter | st=200 n=1
+PASS c15_list_unknown_status_empty | st=200 total=0
+PASS c16_list_sorted_by_id | ids=['QT-0001', 'QT-0002', 'QT-0003', 'QT-0004', 'QT-0005', 'QT-0006']
+PASS c17_health | st=200 body={'status': 'ok'}
+PASS c18_content_type_json | st=200 ct=application/json; charset=utf-8
+PASS c19_unknown_route_404 | st=404 code=not_found
+PASS c20_ops_advance_sent | st=200 status=sent
+PASS c21_ops_advance_accepted | st=200 status=accepted
+PASS c22_ops_advance_terminal_rejected | st=422 code=op_rejected
+PASS c23_ops_unknown_kind | st=400 code=unknown_kind
+PASS c24_ops_bad_quantity | st=400 code=bad_quantity
+PASS c25_ops_missing_record | st=404 code=not_found
+PASS c26_ops_add_qty | st=201/200 qty=8 total=20000
+PASS c27_ops_remove_qty | st=200 qty=5
+PASS c28_ops_remove_insufficient | st=422 code=insufficient
+PASS c29_stats_shape | st=200 body={'by_status': {'accepted': 2, 'draft': 4, 'sent': 1}, 'discounted_count': 2, 'total': 7, 'total_amount_cents': 124980}
+PASS c30_list_filter_status_draft | st=200 n=4
+PASS c31_bp_discount_total | st=201/200 bp=1500 total=8500 after_op=10625
+PASS c32_pct_backcompat_to_bp | st=201 bp=3400 total=66
+PASS c33_both_discount_fields_rejected | st=400 code=invalid_field
+FAIL c34_bp_out_of_range | st=201 code=None
+PASS c35_bp_floor_rounding | st=201 total=965
+PASS c36_no_discount_bp_zero | st=201 bp=0 total=3000
+PASS c37_stats_total_amount_matches_list | st=200/200 stats=140636 list=140636
+PASS c38_stats_discounted_count | st=200/200 stats=6 list=6
+
+SUMMARY health_ready=True passed=37 failed=1

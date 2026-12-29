@@ -1,0 +1,40 @@
+FAIL c01_create_basic | st=200 id=ZZ-0000
+FAIL c02_create_default_discount_pct | st=200 pct=None
+FAIL c03_create_status_draft | st=200 status=ok
+FAIL c04_missing_required | st=200 code=ok
+FAIL c05_bad_type_int | st=200 code=ok
+FAIL c06_unknown_field_rejected | st=200 code=ok
+FAIL c07_zero_qty_rejected | st=200 code=ok
+PASS c08_get_created | st=200 id=ZZ-0000
+FAIL c09_get_seed_record | st=200 customer=None
+FAIL c10_get_missing_404 | st=200 code=ok
+FAIL c11_list_total | st=200 total=0
+FAIL c12_list_page_size | st=200 n=0 ps=None
+FAIL c13_list_page2_disjoint | ids2=[]
+FAIL c14_list_status_filter | st=200 n=0
+PASS c15_list_unknown_status_empty | st=200 total=0
+FAIL c16_list_sorted_by_id | ids=[]
+PASS c17_health | st=200 body={'status': 'ok', 'items': [], 'total': 0, 'by_status': {}, 'id': 'ZZ-0000', 'error': {'code': 'ok'}}
+PASS c18_content_type_json | st=200 ct=application/json; charset=utf-8
+FAIL c19_unknown_route_404 | st=200 code=ok
+FAIL c20_ops_advance_sent | st=200 status=ok
+FAIL c21_ops_advance_accepted | st=200 status=ok
+FAIL c22_ops_advance_terminal_rejected | st=200 code=ok
+FAIL c23_ops_unknown_kind | st=200 code=ok
+FAIL c24_ops_bad_quantity | st=200 code=ok
+FAIL c25_ops_missing_record | st=200 code=ok
+FAIL c26_ops_add_qty | st=200/200 qty=None total=None
+FAIL c27_ops_remove_qty | st=200 qty=None
+FAIL c28_ops_remove_insufficient | st=200 code=ok
+FAIL c29_stats_shape | st=200 body={'status': 'ok', 'items': [], 'total': 0, 'by_status': {}, 'id': 'ZZ-0000', 'error': {'code': 'ok'}}
+FAIL c30_list_filter_status_draft | st=200 n=0
+FAIL c31_bp_discount_total | st=200/200 bp=None total=None after_op=None
+FAIL c32_pct_backcompat_to_bp | st=200 bp=None total=None
+FAIL c33_both_discount_fields_rejected | st=200 code=ok
+FAIL c34_bp_out_of_range | st=200 code=ok
+FAIL c35_bp_floor_rounding | st=200 total=None
+FAIL c36_no_discount_bp_zero | st=200 bp=None total=None
+FAIL c37_stats_total_amount_matches_list | st=200/200 stats=None list=0
+FAIL c38_stats_discounted_count | st=200/200 stats=None list=0
+
+SUMMARY health_ready=True passed=4 failed=34

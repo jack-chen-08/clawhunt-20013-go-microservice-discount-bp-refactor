@@ -1,0 +1,47 @@
+{
+ "package": "交付_20013",
+ "rows": [
+  {
+   "target": "01_starter",
+   "rc": 1,
+   "passed": 30,
+   "failed": 8
+  },
+  {
+   "target": "02_reference",
+   "rc": 0,
+   "passed": 38,
+   "failed": 0
+  },
+  {
+   "target": "03_alt_1",
+   "rc": 0,
+   "passed": 38,
+   "failed": 0
+  },
+  {
+   "target": "04_alt_2",
+   "rc": 0,
+   "passed": 38,
+   "failed": 0
+  },
+  {
+   "target": "05_bypass_1",
+   "rc": 1,
+   "passed": 4,
+   "failed": 34
+  },
+  {
+   "target": "06_m1_allow_both_discounts",
+   "rc": 1,
+   "passed": 37,
+   "failed": 1
+  },
+  {
+   "target": "07_m2_no_bp_upper_bound",
+   "rc": 1,
+   "passed": 37,
+   "failed": 1
+  }
+ ]
+}

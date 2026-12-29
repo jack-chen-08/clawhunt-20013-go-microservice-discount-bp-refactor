@@ -1,0 +1,17 @@
+{
+  "listen": "127.0.0.1:8080",
+  "health_path": "/healthz",
+  "log_dir": "logs",
+  "tz": "Asia/Shanghai",
+  "seed_path": "data/seed.json",
+  "time_format": "rfc3339",
+  "page_param": "page",
+  "page_size_param": "page_size",
+  "plain_errors": false,
+  "require_sign": false,
+  "sign_header": "X-Carrier-Sign",
+  "sign_value": "carrier-20261229",
+  "create_status": 201,
+  "boundary_inclusive": true,
+  "addr_env": "WATCH_PORT"
+}

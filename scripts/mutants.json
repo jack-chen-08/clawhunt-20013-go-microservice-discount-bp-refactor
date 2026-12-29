@@ -1,0 +1,26 @@
+{
+ "mutants": [
+  {
+   "name": "m1_allow_both_discounts",
+   "desc": "拿掉「`discount_pct` 与 `discount_bp` 不得同时给」的互斥校验（c33 应红）",
+   "patches": [
+    [
+     "internal/api/schema.go",
+     "if hasPct && hasBp {",
+     "if false {"
+    ]
+   ]
+  },
+  {
+   "name": "m2_no_bp_upper_bound",
+   "desc": "拿掉 `discount_bp` 上限 8000 的校验（c34 应红）",
+   "patches": [
+    [
+     "internal/api/schema.go",
+     "asInt(rec[\"discount_bp\"]) > 8000",
+     "false"
+    ]
+   ]
+  }
+ ]
+}
